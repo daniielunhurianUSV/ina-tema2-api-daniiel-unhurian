@@ -69,3 +69,30 @@ symbolSelect.addEventListener("change", () => fetchTickerData(symbolSelect.value
 document.addEventListener("DOMContentLoaded", () => {
     fetchTickerData(symbolSelect.value);
 });
+
+const themeToggleBtn = document.getElementById("theme-toggle");
+
+function initPreferences() {
+    const savedTheme = localStorage.getItem("crypto_theme");
+    if (savedTheme === "dark") {
+        document.body.classList.add("dark-theme");
+    }
+
+    const savedSymbol = localStorage.getItem("crypto_symbol");
+    if (savedSymbol && COIN_LOGOS[savedSymbol]) {
+        symbolSelect.value = savedSymbol;
+    }
+}
+
+themeToggleBtn.addEventListener("click", () => {
+    document.body.classList.toggle("dark-theme");
+    const isDark = document.body.classList.contains("dark-theme");
+    localStorage.setItem("crypto_theme", isDark ? "dark" : "light");
+    console.log(`[UI Preference] Temă schimbată în: ${isDark ? "dark" : "light"}`);
+});
+
+symbolSelect.addEventListener("change", () => {
+    localStorage.setItem("crypto_symbol", symbolSelect.value);
+});
+
+initPreferences();
