@@ -1,4 +1,5 @@
-const API_BASE_URL = "https://binance.com" + "/api/v3/ticker/24hr";
+@'
+const API_BASE_URL = "https://api." + "https://binance.com";
 
 const COIN_LOGOS = {
     BTCUSDT: "https://cryptologos.cc" + "/logos/bitcoin-btc-logo.png",
@@ -8,21 +9,21 @@ const COIN_LOGOS = {
     XRPUSDT: "https://cryptologos.cc" + "/logos/xrp-xrp-logo.png"
 };
 
-
 const symbolSelect = document.getElementById("symbol-select");
 const refreshBtn = document.getElementById("refresh-btn");
+const themeToggleBtn = document.getElementById("theme-toggle");
 const loadingEl = document.getElementById("loading");
 const errorBox = document.getElementById("error-box");
 const resultCard = document.getElementById("result-card");
 
 async function fetchTickerData(symbol) {
-    console.log(`[API Request] Se inițiază cererea GET pentru simbolul: ${symbol}`);
+    console.log(`[API Request] Se initiaza cererea GET pentru simbolul: ${symbol}`);
     loadingEl.classList.remove("hidden");
     errorBox.classList.add("hidden");
 
     try {
         const response = await fetch(`${API_BASE_URL}?symbol=${symbol}`);
-        console.log(`[API Status] Cod răspuns HTTP: ${response.status}`);
+        console.log(`[API Status] Cod raspuns HTTP: ${response.status}`);
 
         if (!response.ok) {
             throw new Error(`Eroare HTTP de la serverul Binance: ${response.status}`);
@@ -35,7 +36,7 @@ async function fetchTickerData(symbol) {
     } catch (error) {
         console.error("[API Error] Eroare la preluarea datelor:", error.message);
         resultCard.classList.add("hidden");
-        errorBox.textContent = `⚠️ Nu s-au putut încărca datele: ${error.message}`;
+        errorBox.textContent = `Eroare la incarcarea datelor: ${error.message}`;
         errorBox.classList.remove("hidden");
     } finally {
         loadingEl.classList.add("hidden");
@@ -64,15 +65,6 @@ function renderTickerData(data) {
     resultCard.classList.remove("hidden");
 }
 
-refreshBtn.addEventListener("click", () => fetchTickerData(symbolSelect.value));
-symbolSelect.addEventListener("change", () => fetchTickerData(symbolSelect.value));
-
-document.addEventListener("DOMContentLoaded", () => {
-    fetchTickerData(symbolSelect.value);
-});
-
-const themeToggleBtn = document.getElementById("theme-toggle");
-
 function initPreferences() {
     const savedTheme = localStorage.getItem("crypto_theme");
     if (savedTheme === "dark") {
@@ -85,15 +77,22 @@ function initPreferences() {
     }
 }
 
+refreshBtn.addEventListener("click", () => fetchTickerData(symbolSelect.value));
+
+symbolSelect.addEventListener("change", () => {
+    localStorage.setItem("crypto_symbol", symbolSelect.value);
+    fetchTickerData(symbolSelect.value);
+});
+
 themeToggleBtn.addEventListener("click", () => {
     document.body.classList.toggle("dark-theme");
     const isDark = document.body.classList.contains("dark-theme");
     localStorage.setItem("crypto_theme", isDark ? "dark" : "light");
-    console.log(`[UI Preference] Temă schimbată în: ${isDark ? "dark" : "light"}`);
+    console.log(`[UI Preference] Tema schimbata in: ${isDark ? "dark" : "light"}`);
 });
 
-symbolSelect.addEventListener("change", () => {
-    localStorage.setItem("crypto_symbol", symbolSelect.value);
+document.addEventListener("DOMContentLoaded", () => {
+    initPreferences();
+    fetchTickerData(symbolSelect.value);
 });
-
-initPreferences();
+'@ | Set-Content -Path script.js -Encoding UTF8
