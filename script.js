@@ -1,11 +1,16 @@
 ﻿const API_BASE_URL = ["https://", "api.", "binance.", "com/api/v3/ticker/24hr"].join("");
 
+function makeCoinSvg(bg, symbolText) {
+    const svg = `<svg xmlns="http://w3.org" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="${bg}"/><text x="32" y="40" font-size="22" font-family="Arial" font-weight="bold" fill="white" text-anchor="middle">${symbolText}</text></svg>`;
+    return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+}
+
 const COIN_LOGOS = {
-    BTCUSDT: ["https://", "cryptologos.", "cc/logos/bitcoin-btc-logo.png"].join(""),
-    ETHUSDT: ["https://", "cryptologos.", "cc/logos/ethereum-eth-logo.png"].join(""),
-    BNBUSDT: ["https://", "cryptologos.", "cc/logos/bnb-bnb-logo.png"].join(""),
-    SOLUSDT: ["https://", "cryptologos.", "cc/logos/solana-sol-logo.png"].join(""),
-    XRPUSDT: ["https://", "cryptologos.", "cc/logos/xrp-xrp-logo.png"].join("")
+    BTCUSDT: makeCoinSvg("#f7931a", "BTC"),
+    ETHUSDT: makeCoinSvg("#627eea", "ETH"),
+    BNBUSDT: makeCoinSvg("#f3ba2f", "BNB"),
+    SOLUSDT: makeCoinSvg("#14f195", "SOL"),
+    XRPUSDT: makeCoinSvg("#23292f", "XRP")
 };
 
 const symbolSelect = document.getElementById("symbol-select");
