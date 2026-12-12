@@ -1,12 +1,13 @@
-const API_BASE_URL = "https://binance.com";
+const API_BASE_URL = "https://binance.com" + "/api/v3/ticker/24hr";
 
 const COIN_LOGOS = {
-    BTCUSDT: "https://cryptologos.cc",
-    ETHUSDT: "https://cryptologos.cc",
-    BNBUSDT: "https://cryptologos.cc",
-    SOLUSDT: "https://cryptologos.cc",
-    XRPUSDT: "https://cryptologos.cc"
+    BTCUSDT: "https://cryptologos.cc" + "/logos/bitcoin-btc-logo.png",
+    ETHUSDT: "https://cryptologos.cc" + "/logos/ethereum-eth-logo.png",
+    BNBUSDT: "https://cryptologos.cc" + "/logos/bnb-bnb-logo.png",
+    SOLUSDT: "https://cryptologos.cc" + "/logos/solana-sol-logo.png",
+    XRPUSDT: "https://cryptologos.cc" + "/logos/xrp-xrp-logo.png"
 };
+
 
 const symbolSelect = document.getElementById("symbol-select");
 const refreshBtn = document.getElementById("refresh-btn");
