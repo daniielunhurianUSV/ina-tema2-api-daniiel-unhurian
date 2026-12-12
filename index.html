@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Live Tracker – Binance Ticker 24h</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1>📊 Binance Ticker 24h – Crypto Live</h1>
+            <button id="theme-toggle" class="btn-secondary" title="Schimbă tema">🌓 Temă</button>
+        </div>
+        <p class="subtitle">Monitorizare cotații criptomonede în timp real (API Nr. 9 – Binance)</p>
+    </header>
+
+    <main class="container">
+        <!-- Element DOM 4: Interacțiune utilizator (Select + Buton) -->
+        <section class="controls-card">
+            <label for="symbol-select">Alege perechea de tranzacționare:</label>
+            <div class="controls-row">
+                <select id="symbol-select">
+                    <option value="BTCUSDT">BTC / USDT (Bitcoin)</option>
+                    <option value="ETHUSDT">ETH / USDT (Ethereum)</option>
+                    <option value="BNBUSDT">BNB / USDT (Binance Coin)</option>
+                    <option value="SOLUSDT">SOL / USDT (Solana)</option>
+                    <option value="XRPUSDT">XRP / USDT (Ripple)</option>
+                </select>
+                <button id="refresh-btn" class="btn-primary">🔄 Actualizează acum</button>
+            </div>
+        </section>
+
+        <!-- Stări obligatorii: Loading și Eroare -->
+        <div id="loading" class="status-box loading hidden">
+            <span class="spinner"></span> Se încarcă datele live de la Binance...
+        </div>
+
+        <div id="error-box" class="status-box error hidden"></div>
+
+        <!-- Rezultate dinamice din JSON -->
+        <section id="result-card" class="result-card hidden">
+            <div class="coin-header">
+                <!-- Element DOM 2: Imagine / Iconiță -->
+                <img id="coin-icon" src="https://cryptologos.cc" alt="Logo monedă" class="coin-logo">
+                <div>
+                    <!-- Element DOM 1: Text / Titluri -->
+                    <h2 id="coin-symbol">BTCUSDT</h2>
+                    <p id="last-updated" class="timestamp">Actualizat: --:--:--</p>
+                </div>
+                <div class="price-badge">
+                    <span id="last-price">$0.00</span>
+                    <span id="price-change" class="change-pill">0.00%</span>
+                </div>
+            </div>
+
+            <!-- Element DOM 3: Tabel cu detalii 24h -->
+            <table class="stats-table">
+                <thead>
+                    <tr>
+                        <th>Indicator 24h</th>
+                        <th>Valoare</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Preț Maxim (High 24h)</td>
+                        <td id="high-price">--</td>
+                    </tr>
+                    <tr>
+                        <td>Preț Minim (Low 24h)</td>
+                        <td id="low-price">--</td>
+                    </tr>
+                    <tr>
+                        <td>Preț Deschidere (Open)</td>
+                        <td id="open-price">--</td>
+                    </tr>
+                    <tr>
+                        <td>Volum Tranzacționat (24h)</td>
+                        <td id="volume-val">--</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Proiect Informatică Aplicată (InA) • Daniiel Unhurian • Sursă date: Binance Public API</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
